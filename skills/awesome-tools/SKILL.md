@@ -34,18 +34,15 @@ If they are not available, tell the user how to add the remote server:
 
 Only submit a product when the user has authorized you to submit their website and contact email.
 
-1. Call `list_categories` first and pick 1 to 3 matching category slugs.
-2. Choose the `plan`:
-   - `free_backlink`: Free for custom domains with Domain Rating 20+ that place a visible Awesome Tools badge or link on their homepage (or a page linked from the homepage). Saves the draft listing, screens the domain, and returns the badge HTML snippet.
-   - `featured_49`: $49 one-time Featured Launch (permanent listing, dofollow link, featured placement, no backlink required).
-   - `sponsor_149`: $149 one-time Featured + Newsletter Sponsor (everything in `featured_49` plus a Sponsored Pick slot in the Awesome Tools Newsletter and 30 days pinned in category top picks).
-3. **Never confirm paid spend without asking first:**
-   - For `featured_49` or `sponsor_149`, call `submit_tool` with `confirmPaymentSpend: false` (or omit it) first. This returns a side-effect-free price preview (`status: "preview"`, `amountUsd`, `benefits`).
-   - Show the user the exact price and plan benefits and ask for confirmation.
-   - Only after the user approves the spend, call `submit_tool` again with the same fields and `confirmPaymentSpend: true` to get the `checkoutUrl` (Stripe Checkout). Give the user the `checkoutUrl` so they can pay in their browser.
-4. **Completing a free backlink listing:**
-   - After submitting with `plan: "free_backlink"`, place the returned badge HTML (`backlink.badgeHtml`, `backlink.badgeHtmlDark`, or `backlink.textLinkHtml`) on the product's homepage or a page linked from the homepage.
-   - Call `verify_my_backlink` with `{ "slug": "<tool-slug>", "backlinkUrl": "https://..." }`. Once verified on an eligible domain, the listing is scheduled for publication.
+1. Call `list_categories` first if you want to check existing taxonomy slugs.
+2. Call `submit_tool` with `name`, `websiteUrl`, `submitterName`, and `submitterEmail` (plus optional `submitterNote`, `botBudget`, `botGoals`, `botListingPlans`, `botInstructions`). This saves a draft submission, screens the domain, and returns `slug`, `token`, `manageUrl`, and eligibility details. No payment ever happens inside MCP.
+3. **Choose the listing path with the user:**
+   - **Free ($0):** Available for custom domains meeting the anti-spam quality bar (Ahrefs DR 20+, 30+ referring domains, and 200+ monthly visits or 100+ ranking keywords) that place a visible Awesome Tools badge or link on their homepage (or a page linked from the homepage).
+   - **Featured Launch ($149 one-time):** Skips the backlink and domain minimums, goes live within 24 hours after product checks, and includes a permanent listing, featured badge, homepage spotlight, and category placement.
+   - **In-Depth Review + Blog Feature ($349 one-time):** Everything in Featured Launch plus a hands-on editorial review and scorecard, 30 days pinned in category top picks (labeled Sponsored), and inclusion in relevant `/blog/*` guides.
+4. **Completing the listing:**
+   - For a **free listing**, place the Awesome Tools badge or link on the product's homepage (or a page linked from the homepage), then call `verify_my_backlink` with `{ "slug": "<tool-slug>", "backlinkUrl": "https://...", "token": "<manage-token>" }`.
+   - For a **paid tier ($149 or $349)**, always ask the user for approval first and give them the returned `manageUrl` (or `https://awesome.tools/submit`) so they can review the tier and complete Stripe Checkout in their browser.
 
 ## Step 4. Sending feedback
 

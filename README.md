@@ -89,19 +89,18 @@ npx skills add Illyism/awesome-tools-mcp
 | `get_tool` | Get a tool by `slug`. Returns full public details for published tools, or submission status, DR eligibility, and next steps for unpublished submissions. |
 | `list_categories` | List all directory categories with their `slug` and published tool count. Use these slugs when calling `submit_tool`. |
 | `list_tags` | List all directory tags with their `slug` and published tool count. |
-| `submit_tool` | Submit your own SaaS or AI tool (`free_backlink` for DR 20+ sites with a reciprocal badge, `featured_49` for $49 Featured Launch without a backlink, or `sponsor_149` for $149 Featured + Newsletter Sponsor). Paid plans always return a price preview first until `confirmPaymentSpend: true` is passed after requester approval, which returns a Stripe Checkout URL. |
-| `verify_my_backlink` | Check that the Awesome Tools badge or link is live on your site (`slug` and optional `backlinkUrl`) for an unpublished free listing and schedule publication once verified. |
+| `submit_tool` | Submit your own SaaS or AI tool (`name`, `websiteUrl`, `submitterName`, `submitterEmail`). Saves a draft listing, screens eligibility, and returns `slug`, `token`, and `manageUrl` for free backlink verification (DR 20+) or browser checkout ($149 Featured Launch / $349 In-Depth Review + Blog Feature). |
+| `verify_my_backlink` | Check that the Awesome Tools badge or link is live on your site (`slug`, `backlinkUrl`, and `token`) for an unpublished free listing and schedule publication once verified. |
 | `submit_feedback` | Send a `bug`, `missing_feature`, `question`, or `other` message to the Awesome Tools team (optionally referencing a tool `slug`). |
 
 ## How tool submission works
 
-1. **Discover categories:** Call `list_categories` to pick 1 to 3 relevant category slugs.
-2. **Choose a plan:**
-   - `free_backlink`: Free for custom domains with Domain Rating 20+ that place a visible Awesome Tools badge or link on their homepage (or a page linked from the homepage). Returns the HTML/SVG badge snippet and instructions.
-   - `featured_49`: $49 one-time Featured Launch. Skips the backlink requirement and includes a permanent listing, a dofollow link, and featured placement.
-   - `sponsor_149`: $149 one-time Featured + Newsletter Sponsor. Includes everything in Featured Launch plus a Sponsored Pick slot in the Awesome Tools Newsletter and 30 days pinned in category top picks.
-3. **Preview before spending:** Calling `submit_tool` with a paid plan and `confirmPaymentSpend: false` (default) returns the price and benefits without saving a listing or sending any email. After the user approves the spend, call `submit_tool` again with `confirmPaymentSpend: true` to receive a Stripe Checkout URL. No payment ever happens inside MCP; the user completes payment on Stripe.
-4. **Verify free backlinks:** After placing the badge HTML on your site for a `free_backlink` submission, call `verify_my_backlink` with your tool `slug` and `backlinkUrl`.
+1. **Submit a draft listing:** Call `submit_tool` with `name`, `websiteUrl`, `submitterName`, and `submitterEmail` to screen the domain and get a `slug`, `token`, and `manageUrl`.
+2. **Choose a path:**
+   - **Free ($0):** For custom domains meeting the anti-spam quality bar (DR 20+, 30+ referring domains, and 200+ monthly visits or 100+ keywords) that place a visible Awesome Tools badge or link on their homepage (or a page linked from the homepage).
+   - **Featured Launch ($149 one-time):** Skips the backlink and domain minimums, goes live within 24 hours after product checks, and includes a permanent listing, featured badge, homepage spotlight, and category placement.
+   - **In-Depth Review + Blog Feature ($349 one-time):** Everything in Featured Launch plus a hands-on editorial review and scorecard, 30 days pinned in category top picks (labeled Sponsored), and inclusion in relevant `/blog/*` guides.
+3. **Complete in browser or verify badge:** No payment ever happens inside MCP. For free listings, call `verify_my_backlink` with `slug`, `backlinkUrl`, and `token`. For paid tiers, open the returned `manageUrl` to complete Stripe Checkout in your browser.
 
 ## Links
 

@@ -10,7 +10,7 @@ Awesome Tools (`https://awesome.tools/mcp`) is a remote Streamable HTTP MCP serv
 - `get_tool`: inspect a published tool or check the status and DR eligibility of a pending submission.
 - `list_categories`: list all directory categories and published tool counts.
 - `list_tags`: list all directory tags and published tool counts.
-- `submit_tool`: submit a SaaS or AI tool (`free_backlink` for DR 20+ domains, `featured_49` for $49 Featured Launch, or `sponsor_149` for $149 Featured + Newsletter Sponsor; paid plans return a preview until `confirmPaymentSpend: true` is passed).
+- `submit_tool`: submit a SaaS or AI tool (`name`, `websiteUrl`, `submitterName`, `submitterEmail`) to screen eligibility and get a `manageUrl` for free DR 20+ badge verification or paid tiers ($149 Featured Launch, $349 In-Depth Review + Blog Feature; no payment happens inside MCP).
 - `verify_my_backlink`: verify a live Awesome Tools badge or backlink on your site for a free listing.
 - `submit_feedback`: send a bug report, feature request, or question to the Awesome Tools team.
 
